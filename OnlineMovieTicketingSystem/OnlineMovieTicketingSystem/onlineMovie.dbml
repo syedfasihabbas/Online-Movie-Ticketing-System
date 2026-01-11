@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="onlineMovie" Class="onlineMovieDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=onlineMovie;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="OnlineMovieTicketingSystem.Properties.Settings" SettingsPropertyName="onlineMovieConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.b_movies" Member="b_movies">
+    <Type Name="b_movy">
+      <Column Name="mid" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="mtitle" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="mduration" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.h_movies" Member="h_movies">
+    <Type Name="h_movy">
+      <Column Name="mid" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="mtitle" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="mduration" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Reg_db" Member="Reg_dbs">
+    <Type Name="Reg_db">
+      <Column Name="user_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="email" Type="System.String" DbType="VarChar(140)" CanBeNull="true" />
+      <Column Name="dob" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="gender" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Create_password" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="full_name" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="Reg_db_login_db" Member="login_dbs" ThisKey="user_id" OtherKey="userid" Type="login_db" />
+    </Type>
+  </Table>
+  <Table Name="dbo.login_db" Member="login_dbs">
+    <Type Name="login_db">
+      <Column Name="userid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="passwordd" Type="System.String" DbType="VarChar(233)" CanBeNull="true" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Reg_db_login_db" Member="Reg_db" ThisKey="userid" OtherKey="user_id" Type="Reg_db" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
